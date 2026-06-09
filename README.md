@@ -1,70 +1,62 @@
-# Getting Started with Create React App
+# Pulse Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A clean, live-updating analytics dashboard built with vanilla HTML, CSS, and JavaScript.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **KPI cards** with animated number counters on load
+- **Weekly bar chart** that live-updates every 4 seconds
+- **Donut chart** for traffic source breakdown (canvas-drawn, no libraries)
+- **Activity feed** that auto-refreshes every 6 seconds
+- Sticky nav, responsive layout, dark theme
 
-### `npm start`
+## Project Structure
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```
+dashboard/
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   └── main.js
+├── vercel.json
+└── README.md
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Deploy to Vercel
 
-### `npm test`
+### Option A — Vercel CLI (recommended)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm i -g vercel
+cd dashboard
+vercel
+```
 
-### `npm run build`
+Follow the prompts. Your site will be live in ~30 seconds.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Option B — Vercel Dashboard (drag & drop)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. Go to [vercel.com/new](https://vercel.com/new)
+2. Drag the `dashboard/` folder into the upload area
+3. Click **Deploy**
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Option C — GitHub
 
-### `npm run eject`
+1. Push this folder to a GitHub repo
+2. Import the repo at [vercel.com/new](https://vercel.com/new)
+3. Vercel auto-detects it as a static site — hit **Deploy**
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Local Development
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+No build step needed:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+# Using Python
+python3 -m http.server 3000
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+# Using Node
+npx serve .
+```
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Then open [http://localhost:3000](http://localhost:3000).

@@ -1,0 +1,59 @@
+[debug] [2026-03-13T16:13:00.194Z] ----------------------------------------------------------------------
+[debug] [2026-03-13T16:13:00.196Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\vikka\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init
+[debug] [2026-03-13T16:13:00.196Z] CLI Version:   15.10.0
+[debug] [2026-03-13T16:13:00.196Z] Platform:      win32
+[debug] [2026-03-13T16:13:00.196Z] Node Version:  v24.13.1
+[debug] [2026-03-13T16:13:00.197Z] Time:          Fri Mar 13 2026 21:43:00 GMT+0530 (India Standard Time)
+[debug] [2026-03-13T16:13:00.197Z] ----------------------------------------------------------------------
+[debug] 
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\dashboard
+
+Before we get started, keep in mind:
+
+  * You are currently outside your home directory
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] 
+[info] i  If you want to create a project in a Google Cloud organization or folder, please use "firebase projects:create" instead, and return to this command when you've created the project. 
+[debug] [2026-03-13T16:15:24.145Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-03-13T16:15:24.146Z] > authorizing via signed-in user (vikkas2912@gmail.com)
+[debug] [2026-03-13T16:15:36.412Z] Checked if tokens are valid: true, expires at: 1773421964575
+[debug] [2026-03-13T16:15:36.412Z] Checked if tokens are valid: true, expires at: 1773421964575
+[debug] [2026-03-13T16:15:36.414Z] >>> [apiv2][query] POST https://firebase.googleapis.com/v1/projects:checkProjectId [none]
+[debug] [2026-03-13T16:15:36.414Z] >>> [apiv2][body] POST https://firebase.googleapis.com/v1/projects:checkProjectId {"proposedId":"windwatch-app"}
+[debug] [2026-03-13T16:15:37.016Z] <<< [apiv2][status] POST https://firebase.googleapis.com/v1/projects:checkProjectId 200
+[debug] [2026-03-13T16:15:37.016Z] <<< [apiv2][body] POST https://firebase.googleapis.com/v1/projects:checkProjectId {"projectIdStatus":"PROJECT_ID_AVAILABLE","suggestedProjectId":"windwatch-app"}
+[debug] [2026-03-13T16:15:51.722Z] Checked if tokens are valid: true, expires at: 1773421964575
+[debug] [2026-03-13T16:15:51.722Z] Checked if tokens are valid: true, expires at: 1773421964575
+[debug] [2026-03-13T16:15:51.722Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects [none]
+[debug] [2026-03-13T16:15:51.722Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects {"projectId":"windwatch-app","name":"build"}
+[debug] [2026-03-13T16:15:53.326Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects 200
+[debug] [2026-03-13T16:15:53.326Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects {"name":"operations/create_project.global.5833704786230906118"}
+[debug] [2026-03-13T16:15:53.327Z] Checked if tokens are valid: true, expires at: 1773421964575
+[debug] [2026-03-13T16:15:53.327Z] Checked if tokens are valid: true, expires at: 1773421964575
+[debug] [2026-03-13T16:15:53.327Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.5833704786230906118 [none]
+[debug] [2026-03-13T16:15:54.675Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.5833704786230906118 200
+[debug] [2026-03-13T16:15:54.676Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.5833704786230906118 {"name":"operations/create_project.global.5833704786230906118","metadata":{"@type":"type.googleapis.com/google.cloudresourcemanager.v1.ProjectCreationStatus","ready":true},"done":true,"error":{"code":9,"message":"Callers must accept Terms of Service","details":[{"@type":"type.googleapis.com/google.rpc.PreconditionFailure","violations":[{"type":"TOS","subject":"cloud","description":"Callers must accept Terms of Service"}]}]}}
+[debug] [2026-03-13T16:15:54.885Z] FirebaseError: Callers must accept Terms of Service
+    at OperationPoller.poll (C:\Users\vikka\AppData\Roaming\npm\node_modules\firebase-tools\lib\operation-poller.js:25:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async createCloudProject (C:\Users\vikka\AppData\Roaming\npm\node_modules\firebase-tools\lib\management\projects.js:237:29)
+    at async createFirebaseProjectAndLog (C:\Users\vikka\AppData\Roaming\npm\node_modules\firebase-tools\lib\management\projects.js:102:9)
+    at async Object.doSetup (C:\Users\vikka\AppData\Roaming\npm\node_modules\firebase-tools\lib\init\features\project.js:64:24)
+    at async init (C:\Users\vikka\AppData\Roaming\npm\node_modules\firebase-tools\lib\init\index.js:92:13)
+    at async Command.initAction [as actionFn] (C:\Users\vikka\AppData\Roaming\npm\node_modules\firebase-tools\lib\commands\init.js:231:5)
+[error] 
+[error] Error: Failed to create project. See firebase-debug.log for more info.

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse · Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-brand">
+      <span class="nav-dot"></span>
+      <span class="nav-logo">Pulse</span>
+    </div>
+    <div class="nav-center">
+      <button class="nav-tab active">Overview</button>
+      <button class="nav-tab">Analytics</button>
+      <button class="nav-tab">Reports</button>
+    </div>
+    <div class="nav-right">
+      <span class="nav-badge">Live</span>
+      <div class="nav-avatar">JS</div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">Overview</h1>
+        <p class="page-sub">Last updated <span id="last-updated">just now</span></p>
+      </div>
+      <div class="header-actions">
+        <select class="range-select">
+          <option>Last 7 days</option>
+          <option>Last 30 days</option>
+          <option>Last 90 days</option>
+        </select>
+        <button class="btn-primary">Export</button>
+      </div>
+    </header>
+
+    <!-- KPI CARDS -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Total Revenue</span>
+          <span class="kpi-badge positive">+12.4%</span>
+        </div>
+        <div class="kpi-value" data-target="84320" data-prefix="$" data-suffix="">0</div>
+        <div class="kpi-sparkline" id="spark-revenue"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Active Users</span>
+          <span class="kpi-badge positive">+8.1%</span>
+        </div>
+        <div class="kpi-value" data-target="12847" data-prefix="" data-suffix="">0</div>
+        <div class="kpi-sparkline" id="spark-users"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Conversion Rate</span>
+          <span class="kpi-badge negative">−2.3%</span>
+        </div>
+        <div class="kpi-value" data-target="347" data-prefix="" data-suffix="%" data-decimal="true">0</div>
+        <div class="kpi-sparkline" id="spark-conv"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Avg. Session</span>
+          <span class="kpi-badge positive">+5.7%</span>
+        </div>
+        <div class="kpi-value" data-target="438" data-prefix="" data-suffix="s">0</div>
+        <div class="kpi-sparkline" id="spark-session"></div>
+      </div>
+    </section>
+
+    <!-- CHARTS GRID -->
+    <section class="charts-grid">
+
+      <!-- BAR CHART -->
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">Weekly Activity</h2>
+            <p class="chart-sub">Requests per day — updates live</p>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-dot" style="background:#58A6FF"></span><span>Requests</span>
+            <span class="legend-dot" style="background:#3FB950; margin-left:16px"></span><span>Success</span>
+          </div>
+        </div>
+        <div class="bar-chart-wrap">
+          <div class="bar-chart" id="bar-chart"></div>
+          <div class="bar-labels" id="bar-labels"></div>
+        </div>
+      </div>
+
+      <!-- DONUT CHART -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">Traffic Sources</h2>
+            <p class="chart-sub">Breakdown by channel</p>
+          </div>
+        </div>
+        <div class="donut-wrap">
+          <canvas id="donut-canvas" width="180" height="180"></canvas>
+          <div class="donut-center">
+            <span class="donut-total" id="donut-total">100%</span>
+            <span class="donut-label">Total</span>
+          </div>
+        </div>
+        <div class="donut-legend" id="donut-legend"></div>
+      </div>
+
+    </section>
+
+    <!-- ACTIVITY TABLE -->
+    <section class="table-card">
+      <div class="chart-header">
+        <div>
+          <h2 class="chart-title">Recent Events</h2>
+          <p class="chart-sub">Latest user activity stream</p>
+        </div>
+        <button class="btn-ghost" id="refresh-btn">↻ Refresh</button>
+      </div>
+      <table class="activity-table">
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>User</th>
+            <th>Region</th>
+            <th>Status</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="activity-body"></tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
